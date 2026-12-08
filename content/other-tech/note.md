@@ -11,6 +11,19 @@ weight = 11
 很多都因为没有好好的记录，所以之后需要再解决一遍。
 特地记录在此，以便后续使用。
 
+## 2026-12-08 MySQL备份的一些选项和坑
+
+首先是版本的选择问题，我们的数据库仍然是8.0，但是一般安装客户端的时候都会安装新版本。
+截止8.4为止，客户端仍然保留对`mysql_native_password`的支持，但是从8.5开始，这个支持就被废弃了，所以备份的时候必须用8.4及以前的版本。
+
+Mac的话，可以用brew安装：`brew install mysql-client@8.4`，然后在/opt/homebrew/opt/mysql-client@8.4/bin/ 里面找到各种需要的二进制。
+
+备份的时候，下面的选项是需要注意的：
+
+- `--set-gtid-purged=OFF` 禁止在导出的 .sql 文件开头写入 SET @@GLOBAL.GTID_PURGED=... 及关闭二进制日志的会话语句。GTID（全局事务标识符）主要用于数据库主从复制。如果导出文件中包含 GTID 信息，在将数据导入到本地开发库、测试库或已有事务记录的实例时，常会因为账号无权修改全局变量或事务编号冲突（ERROR 3546）导致导入失败。设为 OFF 可确保备份能顺利跨环境还原。
+- `--no-tablespaces` 不在备份文件中生成 CREATE TABLESPACE 或 CREATE LOGFILE GROUP 语句，并跳过对 INFORMATION_SCHEMA.FILES 系统表的读取。这样可以兼容普通业务账号的权限限制。MySQL 8.0.21 及以上版本导出表空间信息强制要求全局 PROCESS 权限，加上此参数可直接绕过该权限检查，同时不会影响常规业务表的结构、索引和数据的完整导出。
+- `--add-locks` 在生成的 .sql 文件中，用 LOCK TABLES ... WRITE; 和 UNLOCK TABLES; 将每张表的 INSERT 语句包裹起来。用于加快后续恢复（导入）数据的速度（它也是 mysqldump 默认启用的 --opt 参数集合中的内置项）。导入时先对目标表加写锁再批量插入，MySQL 只需在最后解锁时集中更新一次索引，避免频繁刷新磁盘。
+- `--add-drop-trigger` 在每条 CREATE TRIGGER（创建触发器）语句之前，自动添加一条 DROP TRIGGER IF EXISTS 语句。mysqldump 默认会导出表上的触发器，但默认不生成清理旧触发器的语句。加上此参数后，在向非空数据库覆盖恢复数据时，不会因为“触发器已存在”而报错中断。
 
 ## 2025-10-15 Spark的时区设置
 
@@ -42,7 +55,6 @@ spark.sql("select from_unixtime(1760362193,'yyyy-MM-dd HH:mm:ss') as dt").show()
 +-------------------+
 ```
 
-
 获取时区设置：
 
 ```python3
@@ -54,7 +66,6 @@ spark.conf.get("spark.sql.session.timeZone")
 ```python3
 spark.conf.set("spark.sql.session.timeZone", "Asia/Tokyo")
 ```
-
 
 ## 批量杀线程
 
@@ -266,8 +277,8 @@ ffmpeg -i ${INPUT_VIDEO} -f srt -i ${SUBTITLE_FILE} -c:v copy -c:a copy -c:s srt
 
 参考资料：
 
-* [Enable Raspberry Pi Camera in Ubuntu 20.04 MATE on Raspberry Pi 4 8GB RAM](https://www.youtube.com/watch?v=CakU8hIaP7c)
-* [https://github.com/ogra1/picamera-streaming-demo](https://github.com/ogra1/picamera-streaming-demo)
+- [Enable Raspberry Pi Camera in Ubuntu 20.04 MATE on Raspberry Pi 4 8GB RAM](https://www.youtube.com/watch?v=CakU8hIaP7c)
+- [https://github.com/ogra1/picamera-streaming-demo](https://github.com/ogra1/picamera-streaming-demo)
 
 ### RPI3 Wifi
 
@@ -428,15 +439,15 @@ hide=docker.*,lo,veth.*
 
 官方文档：
 
-1. https://glances.readthedocs.io/en/latest/aoa/diskio.html
-2. https://glances.readthedocs.io/en/latest/aoa/fs.html
-3. 配置文件的位置 https://glances.readthedocs.io/en/latest/config.html
+1. <https://glances.readthedocs.io/en/latest/aoa/diskio.html>
+2. <https://glances.readthedocs.io/en/latest/aoa/fs.html>
+3. 配置文件的位置 <https://glances.readthedocs.io/en/latest/config.html>
 
 ## Git
 
 ### 自动使用SSH代替HTTP
 
-来源：https://www.digitalocean.com/community/tutorials/how-to-use-a-private-go-module-in-your-own-project
+来源：<https://www.digitalocean.com/community/tutorials/how-to-use-a-private-go-module-in-your-own-project>
 
 在`~/.gitconfig`加入这一段：
 
