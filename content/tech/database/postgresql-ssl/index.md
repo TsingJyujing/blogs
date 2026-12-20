@@ -86,7 +86,7 @@ psql -U postgres -c "SELECT pg_reload_conf();
 
 保存到scripts里面，用cronjob定期执行。之所以不直接使用letsencrypt文件夹下的密钥是因为文件不对，我不希望乱动权限所以就干脆复制一份了。
 
-其次，PosgreSQL对文件的权限也有要求，权限太宽也不给过，所以这里用复制是坠吼的。
+其次，PostgreSQL对文件的权限也有要求，权限太宽也不给过，所以这里用复制是坠吼的。
 
 ### 要求数据库连接加密
 

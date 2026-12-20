@@ -189,7 +189,7 @@ ffmpeg version N-105268-g8b9ef5a516 Copyright (c) 2000-2022 the FFmpeg developer
 
 在实际测试的过程中，一些选项是不能用的，比如`-pix_fmt yuv420p -crf 23`这一类的，去掉就可以。
 
-偶尔会遇到像素格式不对的问题，需要设置如此设置 `-vf hwupload=extra_hw_frames=64,scale_qsv=format=nv12`。
+偶尔会遇到像素格式不对的问题，需要这样设置 `-vf hwupload=extra_hw_frames=64,scale_qsv=format=nv12`。
 但是在实际测试中，这样的转码速度会下降，不知道是不是像素格式引起的。
 
 ## 参考资料

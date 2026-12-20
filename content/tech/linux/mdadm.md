@@ -21,7 +21,7 @@ RAID(Redundant Array of Independent Disk 独立冗余磁盘阵列)，可以用�
 
 ## 设置方式
 
-### 现实支持的分区特性和当前的MD设备
+### 显示支持的分区特性和当前的MD设备
 
 （注：我这里是做好分区以后运行的，所以会有一个MD0的设备）
 
@@ -107,7 +107,7 @@ mdadm /dev/md0 --set-faulty /dev/sdc1
 # 移除故障分区
 mdadm /dev/md0 --remove /dev/sdc1
 # 重新准备一个好的SDC
-# 添加分区以后应该自动回开始重建
+# 添加分区以后应该自动会开始重建
 mdadm /dev/md0 --add /dev/sdc1
 # 可以通过如下命令查看重建进度
 mdadm -D /dev/md0

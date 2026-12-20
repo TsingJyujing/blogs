@@ -187,6 +187,6 @@ Maybe the next step we should care about:
 
 ## References
 
-* [LightGCN: Simplifying and Powering Graph ConvolutionNetwork for Recommendation](https://arxiv.org/pdf/2002.02126.pdf)
+* [LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation](https://arxiv.org/pdf/2002.02126.pdf)
 * [Neural Graph Collaborative Filtering](https://arxiv.org/pdf/1905.08108.pdf)
 * [Representation Learning-Assisted Click-Through Rate Prediction](https://arxiv.org/pdf/1906.04365.pdf)

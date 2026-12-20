@@ -21,7 +21,7 @@ JWT的全称是JSON Web Tokens，简单来说是一种令牌的格式，其令�
 
 主要有两个原因，第一个是安全，第二个是压力。
 
-安全比较好理解，与经常把明文的用户名和密码扔在流量里飞想必，可以带有失效机制的JWT显然更加安全一点。第二个原因我觉得更为主要，那就是压力。我们不妨先考虑一下用户名和密码的鉴权过程是什么样的？
+安全比较好理解，与经常把明文的用户名和密码扔在流量里飞相比，可以带有失效机制的JWT显然更加安全一点。第二个原因我觉得更为主要，那就是压力。我们不妨先考虑一下用户名和密码的鉴权过程是什么样的？
 
 1. 用户发出请求，并且在HTTP请求中带上Base64编码后的用户名和密码。
 2. 服务器解码请求，将用户名、密码同数据库中的内容（一般密码部分仅仅是Hash）作比对，返回通过或者不通过。
@@ -199,7 +199,7 @@ def some_api_requires_auth(jwt_payload:dict=Depends(jwt_authentication)):
 
 在制作`AuthStateContext.Provider`的时候，我这里的思路是：
 
-- 由于用了OAuth，JWT会从后段通过query string传入，这个时候首先检查query string有没有新的JWT Token
+- 由于用了OAuth，JWT会从后端通过query string传入，这个时候首先检查query string有没有新的JWT Token
   - 如果有，那就提取出来，存到localStorage里面再做计较
   - 如果没有进入下一步
 - 检查localStorage里面有没有存入的Token

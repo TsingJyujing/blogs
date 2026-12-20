@@ -70,7 +70,7 @@ sudo swapon --show
 
 添加: `/swapfile    none    swap    sw  0   0`
 
-### swapiness设置
+### swappiness设置
 
 一般来说，SWAP的速度总是不如正经内存的，如果过于积极的使用SWAP会降低系统的性能，所以我们把这个数值调整的小一些：
 

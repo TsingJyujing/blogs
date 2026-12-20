@@ -54,7 +54,7 @@ weight = 14
 
 这个在 <https://github.com/><user or org>/<repo>/settings/pages 里面可以修改。
 
-以我的博客为例，设置好以后只需要在增加一条DNS记录：blog.tsingjyujing.com CNAME tsingjyujing.github.io 即可使用自定义的域名。
+以我的博客为例，设置好以后只需要再增加一条DNS记录：blog.tsingjyujing.com CNAME tsingjyujing.github.io 即可使用自定义的域名。
 
 之后直接将[官方文档提供的WF](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)复制到自己的Repo下即可方便的部署。
 
